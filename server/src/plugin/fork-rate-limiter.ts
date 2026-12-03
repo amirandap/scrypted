@@ -50,7 +50,7 @@ export class ForkRateLimiter {
 
         // Check rate limit
         if (recentAttempts.length >= this.options.maxForksPerWindow) {
-            const oldestInWindow = recentAttempts[0].timestamp;
+            const oldestInWindow = recentAttempts[0]!.timestamp;
             const delayMs = oldestInWindow + this.options.windowMs - now;
             return {
                 allowed: false,

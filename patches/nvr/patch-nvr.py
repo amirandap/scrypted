@@ -27,11 +27,11 @@ PATCHES = [
     {
         "name": "mkdir before writeFile in Wa() (session metadata)",
         "original": (
-            "function Wa(e,i){return async function(e,i){"
+            "function Qr(e,i){return async function(e,i){"
             "await t.promises.writeFile(e,i),"
         ),
         "patched": (
-            "function Wa(e,i){return async function(e,i){"
+            "function Qr(e,i){return async function(e,i){"
             "await t.promises.mkdir(p.dirname(e),{recursive:!0}).catch((()=>{})),"
             "await t.promises.writeFile(e,i),"
         ),
@@ -55,16 +55,16 @@ PATCHES = [
     # Note: in v1.0.212 the third param default changed from !1 to !0 (log enabled).
     {
         "name": "gc() default pct threshold 0.1 -> 0.2",
-        "original": "async function gc(e,t,i=!0,n=.1){",
-        "patched":  "async function gc(e,t,i=!0,n=.2){",
+        "original": "function _o(e,t,i=!0,n=.15){",
+        "patched":  "function _o(e,t,i=!0,n=.2){",
     },
 
     # Fix 3b: Pruner passes 2x minFreeSpaceGb instead of 1x for extra headroom.
     # Gives the pruner a larger lead time before recordings are refused.
     {
         "name": "Pruner bu() passes computeMinFreeSpaceGb()*2",
-        "original": "bu(e,this.videoRetentionDays,this.computeMinFreeSpaceGb())",
-        "patched":  "bu(e,this.videoRetentionDays,this.computeMinFreeSpaceGb()*2)",
+        "original": "ed(e,this.videoRetentionDays,this.computeMinFreeSpaceGb())",
+        "patched":  "ed(e,this.videoRetentionDays,this.computeMinFreeSpaceGb()*2)",
     },
 
     # Fix 3c: Recording-stop threshold lowered from 5% -> 3% so the pruner
@@ -75,8 +75,8 @@ PATCHES = [
     # ("Cannot access 's' before initialization") and break NVR (events) entirely.
     {
         "name": "Recording stop free/size threshold 0.05 -> 0.03",
-        "original": 'const e=await sc(t);if(e.free/e.size<.05)throw new Error("Low disk space, stopping recording.")',
-        "patched":  'const e=await sc(t);if(e.free/e.size<.03)throw new Error("Low disk space, stopping recording.")',
+        "original": 'const e=await lo(t);if(e.free/e.size<.05)throw new Error("Low disk space, stopping recording.")',
+        "patched":  'const e=await lo(t);if(e.free/e.size<.03)throw new Error("Low disk space, stopping recording.")',
     },
 ]
 
